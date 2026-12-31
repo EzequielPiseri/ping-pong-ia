@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ping pong contra una IA que aprende</title>
+  <meta name="description" content="Jugá al ping pong contra una IA que aprendió sola, o entrená la tuya en el navegador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@500;700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>¿Le ganás a una IA que aprendió sola?</h1>
+      <p>Nadie le explicó cómo se juega. Elegí contra qué versión jugar.</p>
+    </header>
+
+    <div class="rivales" role="group" aria-label="Elegí tu rival">
+      <button data-rival="generacion1" aria-pressed="false">Recién nacida</button>
+      <button data-rival="generacion10" aria-pressed="false">A medio entrenar</button>
+      <button data-rival="generacion100" aria-pressed="true">Entrenada</button>
+      <button data-rival="regla" aria-pressed="false">Sin IA, sigue la pelota</button>
+    </div>
+
+    <div class="juego">
+      <div class="puntos">
+        <span>Vos <b id="puntosVos">0</b></span>
+        <span><b id="puntosRival">0</b> <span id="nombreRival">Entrenada</span></span>
+      </div>
+      <canvas id="mesa" width="800" height="500" tabindex="0" aria-label="Mesa de ping pong. Movés la paleta izquierda con el mouse, el dedo o las flechas."></canvas>
+      <button id="empezar">Jugar</button>
+    </div>
+    <p class="ayuda">Movés tu paleta con el mouse, el dedo o las flechas. Probá tirársela cruzada, para que rebote.</p>
+
+    <section>
+      <div class="texto">
+        <h2>Entrená la tuya</h2>
+        <p>Nacen 50 rivales que juegan al azar. Quedan las 10 que alcanzan más pelotas, y las otras 40 se reemplazan por copias con pequeños cambios. Se repite 100 veces.</p>
+        <p>Podés jugar mientras aprende: la rival va mejorando en vivo.</p>
+        <button id="entrenar">Entrenar desde cero</button>
+        <p id="estado" role="status">Tarda unos 20 segundos.</p>
+      </div>
+      <figure>
+        <figcaption id="tituloGrafico">Pelotas que alcanza la que ya entrené</figcaption>
+        <svg id="grafico" viewBox="0 0 520 330" role="img" aria-labelledby="tituloGrafico"></svg>
+      </figure>
+    </section>
+
+    <footer>
+      <p>Proyecto 7 de 10. <a href="https://github.com/EzequielPiseri/ping-pong-ia">Código y limitaciones</a></p>
+    </footer>
+  </main>
+
+  <script src="juego.js"></script>
+  <script src="cerebro.js"></script>
+  <script src="cerebros.js"></script>
+  <script src="evolucion.js"></script>
+  <script src="pantalla.js"></script>
+  <script src="entrenar.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+:root {
+  --piso: #ff7d3b;
+  --tinta: #1c1233;
+  --mesa: #1f3fd6;
+  --blanco: #ffffff;
+  --sol: #ffe15a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--piso);
+  color: var(--tinta);
+  font: 500 19px/1.5 "Outfit", system-ui, sans-serif;
+}
+
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 32px; }
+
+h1, h2 { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6vw, 62px); }
+h2 { font-size: clamp(28px, 4vw, 38px); }
+header p { font-size: 21px; margin: 14px 0 24px; }
+
+button {
+  font: 700 18px/1.2 "Outfit", system-ui, sans-serif;
+  color: var(--tinta);
+  background: transparent;
+  border: 3px solid var(--tinta);
+  border-radius: 999px;
+  padding: 12px 20px;
+  min-height: 48px;
+  cursor: pointer;
+}
+button:hover { background: var(--sol); }
+button:focus-visible, canvas:focus-visible, a:focus-visible { outline: 4px solid var(--blanco); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: 0.55; background: transparent; }
+
+.rivales { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.rivales button[aria-pressed="true"] { background: var(--tinta); color: var(--blanco); }
+
+.juego { position: relative; }
+.puntos { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 20px; margin-bottom: 6px; }
+.puntos b { font: 400 40px/1 "Dela Gothic One", system-ui, sans-serif; margin: 0 8px; font-variant-numeric: tabular-nums; }
+canvas { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 14px 0 var(--tinta); touch-action: none; }
+#empezar {
+  position: absolute; left: 50%; top: calc(50% + 24px); transform: translate(-50%, -50%);
+  background: var(--sol); font-size: 26px; padding: 18px 44px;
+}
+#empezar:hover { background: var(--blanco); }
+#empezar[hidden] { display: none; }
+.ayuda { margin: 34px 0 0; }
+
+section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-top: 56px; align-items: start; }
+.texto p { margin: 14px 0; }
+#entrenar { background: var(--sol); }
+#entrenar:hover { background: var(--blanco); }
+figure { margin: 0; }
+figcaption { font-weight: 700; margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font: 700 17px "Outfit", system-ui, sans-serif; fill: var(--tinta); }
+
+footer { margin-top: 48px; border-top: 3px solid var(--tinta); }
+a { color: inherit; }
+a:hover { background: var(--sol); }
+
+@media (max-width: 720px) {
+  main { padding-top: 24px; }
+  section { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rivales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rivales button { padding: 10px 8px; font-size: 16px; }
+}
